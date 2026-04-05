@@ -21,7 +21,6 @@ export default function HomePage() {
 
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [popupExercise, setPopupExercise] = useState<Exercise | null>(null);
-  const [popupDirection, setPopupDirection] = useState<"above" | "below">("above");
 
   const [frequency, setFrequency] = useState("");
   const [frequencyType, setFrequencyType] = useState<FrequencyType>("week");
@@ -104,19 +103,7 @@ export default function HomePage() {
     fetchCartIds();
   }, [userId]);
 
-  const openPopup = (exerciseData: Exercise, button: HTMLButtonElement) => {
-    const rect = button.getBoundingClientRect();
-    const estimatedPopupHeight = 360;
-    const gap = 10;
-    const spaceAbove = rect.top;
-    const spaceBelow = window.innerHeight - rect.bottom;
-
-    setPopupDirection(
-      spaceAbove >= estimatedPopupHeight + gap || spaceAbove > spaceBelow
-        ? "above"
-        : "below"
-    );
-
+  const openPopup = (exerciseData: Exercise) => {
     setPopupExercise(exerciseData);
     setIsPopupOpen(true);
     setAttemptedSubmit(false);
@@ -237,7 +224,7 @@ export default function HomePage() {
         {filteredExercises.map((exercise) => (
           <div
             key={exercise.id}
-            className={styles.exerciseCard}
+            className={`${styles.exerciseCard} ${isPopupOpen && popupExercise?.id === exercise.id ? styles.exerciseCardActive : ''}`}
             onClick={() => navigate(`/exercise/${exercise.id}`)}
             style={{ cursor: 'pointer' }}
           >
@@ -274,7 +261,7 @@ export default function HomePage() {
                 if (isPopupOpen && popupExercise?.id === exercise.id) {
                   closePopup();
                 } else {
-                  openPopup(exercise, e.currentTarget);
+                  openPopup(exercise);
                 }
               }}
               title={addedIds.has(exercise.id) ? "Already in list" : "Add to list"}
@@ -283,10 +270,9 @@ export default function HomePage() {
               {addedIds.has(exercise.id) ? '✓' : '+'}
             </button>
 
-            {/* Popup */}
             {isPopupOpen && popupExercise?.id === exercise.id && (
               <div
-                className={`${styles.popupBox} ${popupDirection === "above" ? styles.popupAbove : styles.popupBelow}`}
+                className={styles.popupBox}
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
