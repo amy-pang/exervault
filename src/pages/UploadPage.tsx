@@ -81,13 +81,10 @@ const handleSubmit = async () => {
         imagePath = filePath;
       }
 
-      // Resolve creator: personal exercises get the current user's ID, global exercises get null
-      let creator: string | null = null;
-      if (saveTarget === "personal") {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!user) throw new Error("You must be logged in to create a personal exercise!");
-        creator = user.id;
-      }
+      // Always resolve creator to current user's ID
+      const { data: { user } } = await supabase.auth.getUser();
+      if (saveTarget === "personal" && !user) throw new Error("You must be logged in to create a personal exercise!");
+      const creator: string | null = user?.id ?? null;
       const visibility = saveTarget === "personal" ? creator : null;
 
       const { error: insertError } = await supabase
