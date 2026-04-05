@@ -14,7 +14,7 @@ body {
 .controlsRow {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 40px;
 }
 
 .controlsLeft {
@@ -27,25 +27,34 @@ body {
 .controlsRow label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.controlsRow select {
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 8px;
 }
 
 .controlsRow input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   cursor: pointer;
 }
 
 .printBtn {
   margin-left: auto;
-  padding: 14px 22px;
-  font-size: 18px;
+  padding: 16px 28px;
+  font-size: 20px;
   font-weight: 700;
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #1a4b7a;
   color: white;
   cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
 .printBtn:hover {
@@ -61,7 +70,7 @@ body {
   outline-offset: 3px;
 }
 
-/*  Print area */
+/* Print area */
 
 #printArea {
   background: white;
@@ -72,6 +81,16 @@ body {
 
 .heading {
   font-weight: bold;
+}
+
+.printPages {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.printPageSheet {
+  background: white;
 }
 
 /* Exercise cards */
@@ -144,6 +163,20 @@ body {
     background: white !important;
   }
 
+  .printPages {
+    display: block !important;
+  }
+
+  .printPageSheet {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .printPageSheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
   .exercise-card {
     height: auto !important;
     min-height: 0 !important;
@@ -153,7 +186,6 @@ body {
     margin-bottom: 12px !important;
   }
 
-  /* Slightly smaller but still large in print */
   .exercise-card-image {
     width: 200px !important;
     height: 200px !important;
