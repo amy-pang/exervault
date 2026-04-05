@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from '../supabaseClient';
 import styles from "./SingleExercisePage.module.css";
 
 export default function ExercisePage() {
   const { id } = useParams();
-  //const navigate = useNavigate();
+  const navigate = useNavigate();
   const [exercise, setExercise] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [imageUrl, setImageUrl] = useState("");
   const [imageDimensions, setImageDimensions] = useState({ width: 260, height: 260 });
   const [frequency, setFrequency] = useState("");
@@ -18,13 +19,14 @@ export default function ExercisePage() {
   const [description, setDescription] = useState("");
   const [comments, setComments] = useState("");
   const [isInCart, setIsInCart] = useState(false);
-  //const [deleting, setDeleting] = useState(false); // used by commented-out delete button
+  const [deleting, setDeleting] = useState(false);
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
 
   const isFrequencyValid = Number(frequency) > 0;
   const isSetsValid = Number(sets) > 0;
   const isRepsValid = Number(reps) > 0;
   const canAdd = isFrequencyValid && isSetsValid && isRepsValid;
+  const canDelete = !!exercise && !!currentUserId && exercise.creator === currentUserId;
 
   const handleAddToList = async () => {
     setAttemptedSubmit(true);
@@ -57,9 +59,8 @@ export default function ExercisePage() {
     }
   };
 
-  /*const handleDelete = async () => {
-    if (!exercise) {
-      console.error("DELETE failed: exercise is null");
+  const handleDelete = async () => {
+    if (!exercise || !currentUserId || exercise.creator !== currentUserId) {
       return;
     }
 
@@ -68,50 +69,37 @@ export default function ExercisePage() {
     }
 
     setDeleting(true);
-    console.log("Deleting exercise:", exercise.id, exercise.name);
 
     try {
-      // Step 1: delete image from storage (non-fatal if it fails)
+      // Remove image from storage first (non-fatal if it fails).
       if (exercise.image_path) {
-        console.log("Removing image from storage:", exercise.image_path);
         const { error: storageError } = await supabase.storage
           .from("exercise-images")
           .remove([exercise.image_path]);
         if (storageError) {
-          console.warn("Storage delete warning (continuing anyway):", storageError.message);
+          console.warn("Storage delete warning:", storageError.message);
         }
       }
 
-      // Step 2: delete the row from the exercises table
-      console.log("Deleting row from exercises table, id:", exercise.id);
       const { error: deleteError } = await supabase
         .from("exercises")
         .delete()
-        .eq("id", exercise.id);
+        .eq("id", exercise.id)
+        .eq("creator", currentUserId);
 
       if (deleteError) {
-        console.error("Supabase delete error:", deleteError);
         throw new Error(deleteError.message);
       }
 
-      console.log("Delete successful, navigating home");
-
-      // Step 3: remove from cart if present
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
-        await supabase.from('cart_items').delete().eq('user_id', user.id).eq('exercise_id', exercise.id);
-        window.dispatchEvent(new Event('cartUpdated'));
-      }
-
+      await supabase.from('cart_items').delete().eq('exercise_id', exercise.id);
+      window.dispatchEvent(new Event('cartUpdated'));
       navigate("/home");
     } catch (err: any) {
-      console.error("Delete failed:", err);
-      alert(`Failed to delete exercise: ${err.message || "Unknown error"}. Check the console for details.`);
+      alert(`Failed to delete exercise: ${err.message || "Unknown error"}.`);
     } finally {
       setDeleting(false);
     }
   };
-  */
 
   // Fetch exercise from database
   useEffect(() => {
@@ -133,6 +121,7 @@ export default function ExercisePage() {
       setDescription(data.description || "");
 
       const { data: { user } } = await supabase.auth.getUser();
+      setCurrentUserId(user?.id ?? null);
       if (user) {
         const { data: cartItem } = await supabase
           .from('cart_items')
@@ -172,13 +161,15 @@ export default function ExercisePage() {
           <span className={styles.category}>{exercise?.category || "Category"}</span>
         </h1>
 
-        {/* <button
-          className={styles.deleteBtn}
-          onClick={handleDelete}
-          disabled={deleting || loading}
-        >
-          {deleting ? "DELETING..." : "DELETE"}
-        </button> */}
+        {canDelete && (
+          <button
+            className={styles.deleteBtn}
+            onClick={handleDelete}
+            disabled={deleting || loading}
+          >
+            {deleting ? "DELETING..." : "DELETE"}
+          </button>
+        )}
       </div>
 
       <div className={styles.content}>
