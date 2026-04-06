@@ -267,20 +267,19 @@
   height: 42px;
   padding: 0 20px;
 
-  background: #dc2626;
-  color: #ffffff;
-  border: none;
+  background: #fff1f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
   border-radius: 10px;
 
   font-weight: 700;
   font-size: 13px;
-  letter-spacing: 0.08em;
   cursor: pointer;
-
+  transition: background 0.2s, transform 140ms ease;
 }
 
 .deleteBtn:hover:not(:disabled) {
-  background: #b91c1c;
+  background: #fee2e2;
   transform: translateY(-1px);
 }
 
