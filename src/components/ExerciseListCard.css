@@ -63,11 +63,18 @@
   justify-content: space-between;
   align-items: stretch;
   background: white;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1.5px solid #e0e0e0;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   padding: 20px 0 20px 24px;
   min-height: 140px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exercise-list-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
 }
 
 .exercise-list-info {
@@ -83,66 +90,33 @@
 .exercise-list-name-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.exercise-list-info-icon {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  color: #888;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.exercise-list-info-icon svg {
-  width: 22px;
-  height: 22px;
 }
 
 .exercise-list-name {
   font-size: 1.05em;
   font-weight: 700;
   margin: 0;
-  color: #1a1a1a;
+  color: #111827;
+}
+
+
+.exercise-list-category-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-top: 2px;
 }
 
 .exercise-list-description {
   font-size: 0.85em;
-  color: #777;
+  color: #6b7280;
   margin: 0;
-  padding-left: 32px;
   line-height: 1.4;
-}
-
-.exercise-list-category-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 32px;
-  margin-top: 2px;
-}
-
-.exercise-list-category-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  color: #888;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.exercise-list-category-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.exercise-list-category-text {
-  font-size: 0.85em;
-  color: #555;
-  margin: 0;
 }
 
 .exercise-list-image {
@@ -150,14 +124,14 @@
   height: 120px;
   flex-shrink: 0;
   overflow: hidden;
-  background: #f5f5f5;
-  border-radius: 12px;
+  background: #f3f4f6;
+  border-radius: 10px;
   margin-right: 20px;
   align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #e0e0e0;
+  border: 1px solid #e2e8f0;
 }
 
 .exercise-list-image img {
@@ -194,43 +168,17 @@
 .exercise-list-prescription {
   margin-top: 8px;
   padding-top: 8px;
-  padding-left: 32px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #e2e8f0;
 }
 
 .exercise-list-prescription-item {
   font-size: 0.85em;
-  color: #555;
+  color: #6b7280;
   margin: 3px 0;
 }
 
 .exercise-list-prescription-item span {
   font-weight: 600;
-  color: #333;
+  color: #374151;
 }
 
-.remove-from-cart-button {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  background: #ff4444;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  font-size: 20px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  z-index: 10;
-}
-
-.remove-from-cart-button:hover {
-  background: #cc0000;
-  transform: scale(1.1);
-}

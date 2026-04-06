@@ -2,22 +2,24 @@
 .print-btn-row {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .print-button {
-  padding: 25px 50px;
-  background: #c7e6ff;
-  color: #000000;
-  border: none;
+  padding: 8px 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
   border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: background 0.2s, transform 0.15s;
 }
 
 .print-button:hover {
+  background: #bfdbfe;
   transform: translateY(-1px);
 }
 
@@ -35,12 +37,17 @@
 }
 
 .stats-title {
-  color: #000000;
+  display: block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 20px;
   margin-bottom: 14px;
-  padding-bottom: 10px;
-  letter-spacing: 0.02em;
+  text-align: center;
+  letter-spacing: 0.01em;
 }
 
 .stats-list {

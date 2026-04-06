@@ -57,28 +57,27 @@
   margin-bottom: 16px;
 }
 
-.remove-from-cart-button {
+.exercise-list-remove-btn {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  background: #ff4444;
-  color: white;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  color: #9ca3af;
   border: none;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: bold;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: background 0.15s ease, color 0.15s ease;
   z-index: 10;
 }
 
-.remove-from-cart-button:hover {
-  background: #cc0000;
-  transform: scale(1.1);
+.exercise-list-remove-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
 }

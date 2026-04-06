@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import "./Sidebar.css";
 
 interface Exercise {
@@ -16,8 +15,6 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ exercises }: SidebarProps) {
-  const navigate = useNavigate();
-
   const grandTotalReps = exercises.reduce((sum, ex) => {
     const sets = parseFloat(ex.sets || "0");
     const reps = parseFloat(ex.reps || "0");
@@ -31,17 +28,8 @@ export default function Sidebar({ exercises }: SidebarProps) {
 
   return (
     <aside className="sidebar-col">
-      <div className="print-btn-row">
-        <button
-          className="print-button"
-          onClick={() => navigate("/print")}
-        >
-          Print
-        </button>
-      </div>
-
-      <div className="summary-stats-box">
-        <div className="stats-title">Summary Stats</div>
+<div className="summary-stats-box">
+        <div className="stats-title">Summary Statistics</div>
 
         <div className="stats-list">
           {exercises.length === 0 ? (

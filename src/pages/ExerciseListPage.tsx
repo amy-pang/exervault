@@ -6,6 +6,7 @@ import Sidebar from "../components/Sidebar";
 import SaveListModal from "../components/SaveListModal";
 import type { Exercise } from "../types/exercise";
 import styles from "./ExerciseListPage.module.css";
+import "./ExerciseListPage.css";
 
 interface CartExerciseWithImage extends Exercise {
   image_url?: string;
@@ -140,40 +141,82 @@ export default function ExerciseListPage() {
             <div style={{ display: "flex", gap: "12px" }}>
               {cartExercises.length > 0 && (
                 <button
-                  onClick={() => setShowSaveModal(true)}
+                  onClick={() => navigate("/print")}
+                  title="Print"
                   style={{
-                    padding: "10px 20px",
-                    background: "#10b981",
-                    color: "white",
-                    border: "none",
+                    padding: "8px 10px",
+                    background: "#dbeafe",
+                    color: "#1d4ed8",
+                    border: "1px solid #93c5fd",
                     borderRadius: "8px",
                     cursor: "pointer",
-                    fontWeight: "600",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     transition: "background 0.2s",
                   }}
-                  onMouseOver={(e) => (e.currentTarget.style.background = "#059669")}
-                  onMouseOut={(e) => (e.currentTarget.style.background = "#10b981")}
+                  onMouseOver={(e) => (e.currentTarget.style.background = "#bfdbfe")}
+                  onMouseOut={(e) => (e.currentTarget.style.background = "#dbeafe")}
                 >
-                  Save List
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                  </svg>
+                </button>
+              )}
+              {cartExercises.length > 0 && (
+                <button
+                  onClick={() => setShowSaveModal(true)}
+                  title="Save List"
+                  style={{
+                    padding: "8px 10px",
+                    background: "#ecfdf5",
+                    color: "#059669",
+                    border: "1px solid #a7f3d0",
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    transition: "background 0.2s",
+                  }}
+                  onMouseOver={(e) => (e.currentTarget.style.background = "#d1fae5")}
+                  onMouseOut={(e) => (e.currentTarget.style.background = "#ecfdf5")}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                    <polyline points="17 21 17 13 7 13 7 21" />
+                    <polyline points="7 3 7 8 15 8" />
+                  </svg>
                 </button>
               )}
               {cartExercises.length > 0 && (
                 <button
                   onClick={handleClearCart}
+                  title="Clear List"
                   style={{
-                    padding: "10px 20px",
-                    background: "#ff4444",
-                    color: "white",
-                    border: "none",
+                    padding: "8px 10px",
+                    background: "#fff1f2",
+                    color: "#b91c1c",
+                    border: "1px solid #fecaca",
                     borderRadius: "8px",
                     cursor: "pointer",
-                    fontWeight: "600",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     transition: "background 0.2s",
                   }}
-                  onMouseOver={(e) => (e.currentTarget.style.background = "#cc0000")}
-                  onMouseOut={(e) => (e.currentTarget.style.background = "#ff4444")}
+                  onMouseOver={(e) => (e.currentTarget.style.background = "#fee2e2")}
+                  onMouseOut={(e) => (e.currentTarget.style.background = "#fff1f2")}
                 >
-                  Clear List
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                  </svg>
                 </button>
               )}
             </div>
@@ -221,38 +264,10 @@ export default function ExerciseListPage() {
                     repType={ex.repType}
                     comments={ex.comments}
                   />
-
                   <button
                     onClick={() => handleRemoveFromCart(ex.id)}
                     title="Remove from list"
-                    style={{
-                      position: "absolute",
-                      top: "16px",
-                      right: "16px",
-                      background: "#fee2e2",
-                      color: "#b91c1c",
-                      border: "none",
-                      borderRadius: "50%",
-                      width: "36px",
-                      height: "36px",
-                      cursor: "pointer",
-                      fontSize: "20px",
-                      fontWeight: "bold",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      transition: "all 0.2s",
-                      boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
-                      zIndex: 10,
-                    }}
-                    onMouseOver={(e) => {
-                      e.currentTarget.style.background = "#fecaca";
-                      e.currentTarget.style.transform = "scale(1.1)";
-                    }}
-                    onMouseOut={(e) => {
-                      e.currentTarget.style.background = "#fee2e2";
-                      e.currentTarget.style.transform = "scale(1)";
-                    }}
+                    className="exercise-list-remove-btn"
                   >
                     ×
                   </button>
