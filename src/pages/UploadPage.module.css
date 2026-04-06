@@ -118,12 +118,13 @@
 
 .changeBtn {
   background: var(--blue-100);
-  color: rgba(0, 0, 0, 0.75);
+  color: #1d4ed8;
+  border-color: #93c5fd;
 }
 
 .changeBtn:hover {
+  background: #bfdbfe;
   transform: translateY(-1px);
-  border-color: rgba(0, 0, 0, 0.14);
 }
 
 .removeBtn {
@@ -151,9 +152,9 @@
   flex: 0 0 120px;
   font-weight: 650;
   font-size: 13px;
-  color: rgba(0, 0, 0, 0.75);
+  color: #1d4ed8;
   background: var(--blue-100);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid #93c5fd;
   padding: 8px 12px;
   border-radius: var(--radius-pill);
 }
@@ -204,9 +205,10 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
   background: #fff;
   border-radius: var(--radius-lg);
-  padding: 12px;
+  padding: 12px 14px;
   font-size: 14px;
-  line-height: 1.35;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
   color: var(--text);
   resize: vertical;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
@@ -246,23 +248,18 @@
   height: 48px;
   padding: 0 24px;
   background: var(--blue-100);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid #93c5fd;
   border-radius: 14px;
   font-weight: 700;
   font-size: 15px;
-  color: rgba(0, 0, 0, 0.88);
+  color: #1d4ed8;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 12px 26px rgba(0, 0, 0, 0.08);
-  transition: transform 140ms ease, box-shadow 140ms ease,
-    border-color 140ms ease;
+  transition: background 140ms ease, transform 140ms ease;
 }
 
 .addBtn:hover:not(:disabled) {
+  background: #bfdbfe;
   transform: translateY(-1px);
-  border-color: rgba(0, 0, 0, 0.14);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset,
-    0 16px 34px rgba(0, 0, 0, 0.12);
 }
 
 .addBtn:active:not(:disabled) {
